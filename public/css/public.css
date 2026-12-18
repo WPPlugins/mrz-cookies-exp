@@ -1,0 +1,185 @@
+/*
+ * MRZ Cookies Exp : habillage épuré de la librairie cookieconsent.
+ *
+ * Fond uni, sans ombre, police du thème. Les trois boutons (tout accepter,
+ * tout refuser, personnaliser) sont toujours identiques.
+ *
+ * Variables réglables (réglages du plugin, ou CSS du thème) :
+ * --mrzco-banner-bg, --mrzco-banner-color : fond et texte du bandeau ;
+ *   par défaut la palette d'un thème en blocs (base, contrast), sinon neutre ;
+ * --mrzco-button-bg : couleur des boutons (fond plein, ou contour et texte) ;
+ * --mrzco-button-color : texte des boutons pleins ;
+ * --mrzco-radius : arrondi des angles (0 par défaut).
+ */
+#cc-main {
+	--mrzco-bg: var(--mrzco-banner-bg, var(--wp--preset--color--base, #fff));
+	--mrzco-fg: var(--mrzco-banner-color, var(--wp--preset--color--contrast, #2c2f31));
+	--mrzco-accent: var(--mrzco-button-bg, var(--mrzco-fg));
+	--mrzco-on-accent: var(--mrzco-button-color, var(--mrzco-bg));
+	--mrzco-line: color-mix(in srgb, var(--mrzco-fg) 15%, transparent);
+
+	--cc-font-family: inherit;
+	--cc-bg: var(--mrzco-bg);
+	--cc-primary-color: var(--mrzco-fg);
+	--cc-secondary-color: color-mix(in srgb, var(--mrzco-fg) 80%, transparent);
+	--cc-link-color: inherit;
+	--cc-separator-border-color: var(--mrzco-line);
+	--cc-footer-bg: var(--mrzco-bg);
+	--cc-footer-color: var(--cc-secondary-color);
+	--cc-footer-border-color: var(--mrzco-line);
+	--mrzco-box-radius: min(var(--mrzco-radius, 0px), 16px);
+	--cc-modal-border-radius: var(--mrzco-box-radius);
+	--cc-btn-border-radius: var(--mrzco-radius, 0px);
+
+	/* Contour par défaut ; style « plein » : --mrzco-button-fill et --mrzco-button-text. */
+	--cc-btn-primary-bg: var(--mrzco-button-fill, transparent);
+	--cc-btn-primary-color: var(--mrzco-button-text, var(--mrzco-accent));
+	--cc-btn-primary-border-color: var(--mrzco-accent);
+	/* Survol : mêmes couleurs, seule l'opacité change (voir plus bas). */
+	--cc-btn-primary-hover-bg: var(--cc-btn-primary-bg);
+	--cc-btn-primary-hover-color: var(--cc-btn-primary-color);
+	--cc-btn-primary-hover-border-color: var(--cc-btn-primary-border-color);
+
+	--cc-btn-secondary-bg: var(--cc-btn-primary-bg);
+	--cc-btn-secondary-color: var(--cc-btn-primary-color);
+	--cc-btn-secondary-border-color: var(--cc-btn-primary-border-color);
+	--cc-btn-secondary-hover-bg: var(--cc-btn-primary-hover-bg);
+	--cc-btn-secondary-hover-color: var(--cc-btn-primary-hover-color);
+	--cc-btn-secondary-hover-border-color: var(--cc-btn-primary-hover-border-color);
+
+	--cc-toggle-on-bg: var(--mrzco-accent);
+	--cc-toggle-on-knob-bg: var(--mrzco-bg);
+
+	/* Préférences : finalités à plat, séparées par un filet. */
+	--cc-cookie-category-block-bg: transparent;
+	--cc-cookie-category-block-hover-bg: transparent;
+	--cc-cookie-category-block-border: var(--mrzco-line);
+	--cc-section-category-border: var(--mrzco-line);
+}
+
+#cc-main .cm,
+#cc-main .pm {
+	box-shadow: none;
+	border: 1px solid var(--mrzco-line);
+}
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+	border-width: 1px;
+	transition: opacity 0.15s;
+}
+
+#cc-main .cm__btn:hover,
+#cc-main .pm__btn:hover {
+	opacity: 0.75;
+}
+
+#cc-main .pm__section--toggle {
+	border-radius: var(--mrzco-box-radius);
+	border: 1px solid var(--mrzco-line);
+}
+
+/* Croix de fermeture neutre : elle vaut refus, sans ressembler à un quatrième bouton. */
+#cc-main .cm__btn--close,
+#cc-main .pm__close-btn {
+	background: transparent;
+	border-color: var(--mrzco-line);
+}
+
+#cc-main .cm__btn--close {
+	border-bottom-left-radius: var(--mrzco-box-radius);
+	opacity: 1;
+}
+
+#cc-main .cm__btn--close svg,
+#cc-main .cm__btn--close:hover svg,
+#cc-main .pm__close-btn svg,
+#cc-main .pm__close-btn:hover svg {
+	stroke: var(--mrzco-fg);
+}
+
+/* Fond derrière le bandeau (option « assombrir ») : couleur et flou réglables. */
+.disable--interaction #cc-main .cm-wrapper::before,
+#cc-main .pm-overlay {
+	background: var(--mrzco-overlay, rgba(0, 0, 0, 0.65));
+	-webkit-backdrop-filter: blur(var(--mrzco-blur, 0));
+	backdrop-filter: blur(var(--mrzco-blur, 0));
+}
+
+/* Barre compacte : flottante, centrée, texte et boutons sur une ligne. */
+#cc-main .cm--bar.cm--inline {
+	left: 1rem;
+	right: 1rem;
+	bottom: 1rem;
+	width: auto;
+	max-width: 64rem;
+	margin: 0 auto;
+	border-radius: var(--mrzco-box-radius);
+}
+
+#cc-main .cm--bar.cm--inline .cm__title {
+	display: none;
+}
+
+@media (min-width: 900px) {
+	#cc-main .cm--bar.cm--inline {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		column-gap: 1.5em;
+	}
+
+	#cc-main .cm--bar.cm--inline .cm__body {
+		display: contents;
+	}
+
+	#cc-main .cm--bar.cm--inline .cm__texts {
+		grid-column: 1;
+		grid-row: 1;
+		padding-top: 0.75em;
+		padding-bottom: 0.25em;
+	}
+
+	#cc-main .cm--bar.cm--inline .cm__footer {
+		grid-column: 1;
+		grid-row: 2;
+		border-top: 0;
+		padding-top: 0;
+		padding-bottom: 0.75em;
+	}
+
+	#cc-main .cm--bar.cm--inline .cm__btns {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		display: flex;
+		flex-direction: row;
+		gap: 0.375rem;
+		border-top: 0;
+		padding: 0.75em 1.5em 0.75em 0;
+	}
+
+	#cc-main .cm--bar.cm--inline .cm__btn-group,
+	#cc-main .cm--bar.cm--inline .cm__btn-group + .cm__btn-group {
+		display: flex;
+		gap: 0.375rem;
+		margin: 0;
+	}
+
+	#cc-main .cm--bar.cm--inline .cm__btn,
+	#cc-main .cm--bar.cm--inline .cm__btn + .cm__btn {
+		margin: 0;
+		min-width: 0;
+		padding-left: 1.25em;
+		padding-right: 1.25em;
+		white-space: nowrap;
+	}
+}
+
+/* Lien « En savoir + » : souligné, dans la graisse du texte. */
+#cc-main .cm__desc a {
+	font-weight: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	background: none;
+	white-space: nowrap;
+}
